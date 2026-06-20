@@ -1,0 +1,147 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Animal API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/animals": {
+      "get": {
+        "summary": "동물 목록 조회",
+        "operationId": "getAnimals",
+        "parameters": [
+          {
+            "name": "species",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AnimalSpecies"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/AnimalStatus"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "조회 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnimalListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "동물 등록",
+        "operationId": "createAnimal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAnimalRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "등록 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Animal"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnimalSpecies": {
+        "type": "string",
+        "description": "UI: select",
+        "enum": ["DOG", "CAT", "RABBIT", "BIRD", "ETC"]
+      },
+      "AnimalStatus": {
+        "type": "string",
+        "description": "UI: select",
+        "enum": ["HEALTHY", "TREATMENT", "ADOPTED", "PROTECTED"]
+      },
+      "CreateAnimalRequest": {
+        "type": "object",
+        "required": ["name", "species", "status", "birthDate", "isVaccinated"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "UI: input"
+          },
+          "species": {
+            "$ref": "#/components/schemas/AnimalSpecies"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnimalStatus"
+          },
+          "birthDate": {
+            "type": "string",
+            "format": "date",
+            "description": "UI: datePicker"
+          },
+          "isVaccinated": {
+            "type": "boolean",
+            "description": "UI: checkbox"
+          }
+        }
+      },
+      "Animal": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "species": {
+            "$ref": "#/components/schemas/AnimalSpecies"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AnimalStatus"
+          },
+          "birthDate": {
+            "type": "string",
+            "format": "date"
+          },
+          "isVaccinated": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "AnimalListResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Animal"
+            }
+          }
+        }
+      }
+    }
+  }
+}
